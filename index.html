@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terraform Associate 004 — Complete Exam Notes</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg: #f5f0e8;
+    --surface: #ffffff;
+    --surface2: #f0ebe0;
+    --border: #d4c9b0;
+    --red: #c0392b;
+    --green: #27ae60;
+    --blue: #2980b9;
+    --purple: #8e44ad;
+    --orange: #e67e22;
+    --teal: #16a085;
+    --text: #1a1a1a;
+    --muted: #666;
+    --code-bg: #1a1a2e;
+    --code-text: #e8e8e8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .hero {
+    background: var(--text);
+    color: var(--bg);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: 'TF';
+    position: absolute;
+    right: -10px;
+    top: -20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 200px;
+    color: rgba(255,255,255,0.04);
+    pointer-events: none;
+    line-height: 1;
+  }
+  .hero-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    line-height: 1;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+  .hero-sub {
+    opacity: 0.6;
+    font-size: 13px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .score-row {
+    display: flex;
+    background: var(--text);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 0 40px;
+    flex-wrap: wrap;
+  }
+  .score-item {
+    flex: 1;
+    min-width: 100px;
+    padding: 14px 0;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    color: white;
+  }
+  .score-item:last-child { border-right: none; }
+  .score-item .val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    display: block;
+    line-height: 1;
+  }
+  .score-item .lbl {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    opacity: 0.5;
+    text-transform: uppercase;
+  }
+
+  nav {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid var(--text);
+    background: var(--surface);
+    overflow-x: auto;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    padding: 12px 16px;
+    border: none;
+    border-right: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .nav-btn:hover { background: var(--surface2); color: var(--text); }
+  .nav-btn.active { background: var(--text); color: white; }
+
+  main { max-width: 960px; padding: 32px 40px; }
+
+  .section { display: none; }
+  .section.visible { display: block; }
+
+  .q-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--text);
+  }
+  .q-badge {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    line-height: 1;
+    min-width: 80px;
+  }
+  .q-info h2 {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+  .q-info .marks {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .part {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .part-header {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface2);
+  }
+  .part-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .part-marks {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-left: auto;
+  }
+  .part-body { padding: 18px; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-size: 13px;
+  }
+  th {
+    background: var(--text);
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: var(--surface2); }
+
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 14px 16px;
+    border-radius: 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    overflow-x: auto;
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+
+  .hl { background: #fff3cd; padding: 1px 4px; border-radius: 2px; font-weight: 500; }
+  .hl-red { background: #fce4e4; padding: 1px 4px; border-radius: 2px; font-weight: 500; color: var(--red); }
+  .hl-green { background: #e4f5e9; padding: 1px 4px; border-radius: 2px; font-weight: 500; color: var(--green); }
+  .hl-blue { background: #e4f0fb; padding: 1px 4px; border-radius: 2px; font-weight: 500; color: var(--blue); }
+
+  .tip {
+    background: #fff8e1;
+    border-left: 4px solid #f39c12;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border-radius: 0 4px 4px 0;
+  }
+  .tip-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #f39c12;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .trap {
+    background: #fce4e4;
+    border-left: 4px solid var(--red);
+    padding: 12px 16px;
+    margin-top: 12px;
+    border-radius: 0 4px 4px 0;
+  }
+  .trap-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .key-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 16px;
+    margin-top: 12px;
+  }
+  .key-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  ul { padding-left: 18px; margin-top: 8px; }
+  ul li { margin-bottom: 4px; }
+  p { margin-bottom: 8px; }
+
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .grid2 .part { margin-bottom: 0; }
+
+  @media (max-width: 600px) {
+    main { padding: 20px 16px; }
+    .hero { padding: 24px 16px; }
+    .score-row { padding: 0 16px; }
+    .grid2 { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">HashiCorp Certified</div>
+  <h1>Terraform Associate 004</h1>
+  <div class="hero-sub">Complete Exam Notes — Leon (Thant Sin) · Exam: Next Sunday</div>
+</div>
+
+<div class="score-row">
+  <div class="score-item"><span class="val">57-60</span><span class="lbl">Questions</span></div>
+  <div class="score-item"><span class="val">60</span><span class="lbl">Minutes</span></div>
+  <div class="score-item"><span class="val">70%</span><span class="lbl">Pass Score</span></div>
+  <div class="score-item"><span class="val">$70.50</span><span class="lbl">Cost</span></div>
+  <div class="score-item"><span class="val">2 YRS</span><span class="lbl">Validity</span></div>
+</div>
+
+<nav>
+  <button class="nav-btn active" onclick="show('s1',this)">S1 · Foundations</button>
+  <button class="nav-btn" onclick="show('s2',this)">S2 · Workflow</button>
+  <button class="nav-btn" onclick="show('s3',this)">S3 · Files</button>
+  <button class="nav-btn" onclick="show('s4',this)">S4 · Variables</button>
+  <button class="nav-btn" onclick="show('s5',this)">S5 · State</button>
+  <button class="nav-btn" onclick="show('s6',this)">S6 · Modules</button>
+  <button class="nav-btn" onclick="show('s7',this)">S7 · Lifecycle</button>
+  <button class="nav-btn" onclick="show('s8',this)">S8 · Security</button>
+  <button class="nav-btn" onclick="show('s9',this)">S9 · HCP Terraform</button>
+  <button class="nav-btn" onclick="show('s10',this)">S10 · Exam Traps</button>
+  <button class="nav-btn" onclick="show('s11',this)">S11 · References</button>
+  <button class="nav-btn" onclick="show('s12',this)">S12 · Practice Traps</button>
+</nav>
+
+<main>
+
+<!-- ==================== S1: FOUNDATIONS ==================== -->
+<div class="section visible" id="s1">
+  <div class="q-header">
+    <div class="q-badge" style="color:var(--blue)">S1</div>
+    <div class="q-info">
+      <h2>IaC Concepts & Terraform Foundations</h2>
+      <div class="marks">SECTIONS 1–3 · CORE CONCEPTS</div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--blue)">
+      <span class="part-label">What is IaC?</span>
+    </div>
+    <div class="part-body">
+      <p>Infrastructure defined in <span class="hl">code files</span> instead of clicking through a cloud console. Terraform uses <span class="hl">HCL (HashiCorp Configuration Language)</span> and is <span class="hl">declarative</span> — you say WHAT you want, Terraform figures out HOW.</p>
+      <table>
+        <tr><th>IaC Benefit</th><th>Meaning</th></tr>
+        <tr><td>Idempotent</td><td>Run 10 times — same result every time</td></tr>
+        <tr><td>Version Controlled</td><td>Track all changes in Git</td></tr>
+        <tr><td>Reusable</td><td>Same code for dev, staging, prod</td></tr>
+        <tr><td>Consistent</td><td>No human error from clicking</td></tr>
+        <tr><td>Multi-cloud</td><td>Works with AWS, Azure, GCP via providers</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--blue)">
+      <span class="part-label">Terraform Editions — 3 Types</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Edition</th><th>Type</th><th>Cost</th></tr>
+        <tr><td>Terraform CLI</td><td>Command-line tool</td><td>Free</td></tr>
+        <tr><td>HCP Terraform</td><td>SaaS platform (cloud)</td><td>Free up to 500 resources</td></tr>
+        <tr><td>Terraform Enterprise</td><td>Self-hosted</td><td>Paid</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--blue)">
+      <span class="part-label">Core Block Types — Must Know All 4</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Block</th><th>Purpose</th><th>Example</th></tr>
+        <tr><td><code>provider</code></td><td>Connect to a platform (AWS, Azure)</td><td><code>provider "aws" {}</code></td></tr>
+        <tr><td><code>resource</code></td><td>CREATE infrastructure</td><td><code>resource "aws_instance" "web" {}</code></td></tr>
+        <tr><td><code>data</code></td><td>READ existing infrastructure (no create)</td><td><code>data "aws_vpc" "main" {}</code></td></tr>
+        <tr><td><code>variable</code></td><td>Define inputs</td><td><code>variable "region" {}</code></td></tr>
+      </table>
+      <div class="key-box">
+        <div class="key-label">Reference Syntax</div>
+        <p><strong>Resource:</strong> <code>resource_type.resource_name.attribute</code> → e.g. <code>aws_vpc.main.id</code></p>
+        <p><strong>Data:</strong> <code>data.type.name.attribute</code> → e.g. <code>data.aws_vpc.main.id</code></p>
+        <p><strong>Module:</strong> <code>module.name.output</code> → e.g. <code>module.network.vpc_id</code></p>
+        <p style="margin-top:8px"><span class="hl">DOT 2 ခု ပါရင် = Reference = Implicit Dependency!</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--blue)">
+      <span class="part-label">Dependencies</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th></th><th>Implicit</th><th>Explicit</th></tr>
+        <tr><td>How detected</td><td>Terraform detects automatically via attribute reference</td><td>You define manually using <code>depends_on</code></td></tr>
+        <tr><td>When to use</td><td>Resource references another's attribute</td><td>Need order but no direct reference</td></tr>
+        <tr><td>Config needed</td><td>None — automatic</td><td><code>depends_on = [resource]</code></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== S2: WORKFLOW ==================== -->
+<div class="section" id="s2">
+  <div class="q-header">
+    <div class="q-badge" style="color:var(--green)">S2</div>
+    <div class="q-info">
+      <h2>Terraform Workflow & CLI Commands</h2>
+      <div class="marks">SECTION 4 · CORE WORKFLOW</div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-label">Memory Trick</div>
+    <strong>I V P A</strong> — Init → Validate → Plan → Apply
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--green)">
+      <span class="part-label">4 Stage Workflow</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Order</th><th>Command</th><th>What it does</th><th>Key detail</th></tr>
+        <tr><td>1</td><td><code>terraform init</code></td><td>Download providers & modules</td><td>Creates <code>.terraform/</code> and <code>.terraform.lock.hcl</code></td></tr>
+        <tr><td>2</td><td><code>terraform validate</code></td><td>Check syntax only</td><td>Does NOT connect to cloud provider</td></tr>
+        <tr><td>3</td><td><code>terraform plan</code></td><td>Preview changes</td><td>Builds dependency graph, refreshes state</td></tr>
+        <tr><td>4</td><td><code>terraform apply</code></td><td>Make real changes</td><td>Always confirm first unless <code>-auto-approve</code></td></tr>
+      </table>
+      <div class="trap">
+        <div class="trap-label">Exam Trap</div>
+        <code>terraform destroy</code> is NOT part of core workflow — it's a separate operation!
+      </div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--green)">
+      <span class="part-label">Plan Symbols — Exam Favourite!</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Symbol</th><th>Meaning</th></tr>
+        <tr><td><code>+</code></td><td>Create new resource</td></tr>
+        <tr><td><code>~</code></td><td>Update in-place</td></tr>
+        <tr><td><code>-</code></td><td>Destroy resource</td></tr>
+        <tr><td><code>-/+</code></td><td>Destroy then recreate (replace)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--green)">
+      <span class="part-label">Important Commands</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Command</th><th>Purpose</th></tr>
+        <tr><td><code>terraform fmt</code></td><td>Auto-format code — 2 space indent</td></tr>
+        <tr><td><code>terraform show</code></td><td>Show everything in state — human readable</td></tr>
+        <tr><td><code>terraform state list</code></td><td>List all resource addresses only</td></tr>
+        <tr><td><code>terraform state show &lt;resource&gt;</code></td><td>Full details of ONE resource</td></tr>
+        <tr><td><code>terraform plan -refresh-only</code></td><td>Preview drift — no changes made</td></tr>
+        <tr><td><code>terraform apply -refresh-only</code></td><td>Accept drift — updates state file only</td></tr>
+        <tr><td><code>terraform plan -out=myplan.tfplan</code></td><td>Save plan to file</td></tr>
+        <tr><td><code>terraform apply myplan.tfplan</code></td><td>Apply saved plan</td></tr>
+        <tr><td><code>terraform destroy -target=&lt;resource&gt;</code></td><td>Destroy ONE specific resource</td></tr>
+      </table>
+      <div class="key-box">
+        <div class="key-label">Git Rules</div>
+        <table>
+          <tr><th>File/Folder</th><th>Git Action</th><th>Why</th></tr>
+          <tr><td><code>.terraform/</code></td><td>❌ gitignore</td><td>Too large, auto-downloaded</td></tr>
+          <tr><td><code>.terraform.lock.hcl</code></td><td>✅ Commit</td><td>Records exact provider versions</td></tr>
+          <tr><td><code>terraform.tfstate</code></td><td>❌ Never commit</td><td>Contains plain text secrets</td></tr>
+          <tr><td><code>terraform.tfvars</code></td><td>❌ gitignore</td><td>May contain secrets</td></tr>
+          <tr><td><code>*.tf files</code></td><td>✅ Commit</td><td>Your actual code</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== S3: FILES ==================== -->
+<div class="section" id="s3">
+  <div class="q-header">
+    <div class="q-badge" style="color:var(--orange)">S3</div>
+    <div class="q-info">
+      <h2>File Structure & Dynamic Values</h2>
+      <div class="marks">SECTIONS 6 & 7 · CONFIGURATION</div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--orange)">
+      <span class="part-label">Common Files</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>File</th><th>Purpose</th></tr>
+        <tr><td><code>main.tf</code></td><td>Main resources — heart of config</td></tr>
+        <tr><td><code>variables.tf</code></td><td>Input variable DEFINITIONS (empty form)</td></tr>
+        <tr><td><code>outputs.tf</code></td><td>Output value definitions</td></tr>
+        <tr><td><code>providers.tf</code></td><td>Provider configuration</td></tr>
+        <tr><td><code>terraform.tfvars</code></td><td>Actual variable VALUES (filled form) — keep out of Git!</td></tr>
+      </table>
+      <p style="margin-top:10px">File names <span class="hl">don't matter</span> — only <code>.tf</code> extension matters. Terraform processes ALL files in working directory together.</p>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--orange)">
+      <span class="part-label">Interpolation ${} & Locals</span>
+    </div>
+    <div class="part-body">
+      <p>Embed a variable inside a string using <code>${}</code>:</p>
+      <pre>name = "server-${var.env}-${local.region}"
+# Result: "server-production-us-east-1"</pre>
+      <p style="margin-top:12px">Locals = temporary values inside a module. Reference with <span class="hl-red">local.</span> NOT var.</p>
+      <pre>locals {
+  env = "production"
+  common_tags = {
+    Environment = local.env
+    Owner       = "Leon"
+  }
+}
+
+# Reference:
+name = local.env   # NOT var.env !</pre>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--orange)">
+      <span class="part-label">count vs for_each — Exam Favourite!</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th></th><th>count</th><th>for_each</th></tr>
+        <tr><td>Input</td><td>Number</td><td>Map or Set</td></tr>
+        <tr><td>Reference</td><td><code>resource[0]</code></td><td><code>resource["name"]</code></td></tr>
+        <tr><td>Risk</td><td>Renumbers if middle item removed</td><td>Stable keys — no renumbering</td></tr>
+        <tr><td>Preferred</td><td>❌</td><td>✅ Always preferred</td></tr>
+      </table>
+      <div class="trap">
+        <div class="trap-label">Exam Trap</div>
+        "Which is safer when removing resources?" → Always <strong>for_each</strong> because it uses stable keys!
+      </div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--orange)">
+      <span class="part-label">Version Constraints</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Operator</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td><code>=</code></td><td>Exact version only</td><td><code>"1.9.8"</code></td></tr>
+        <tr><td><code>>=</code></td><td>That version or higher</td><td><code>">= 1.9.8"</code></td></tr>
+        <tr><td><code>~></code></td><td>Only right-most number can increment</td><td><code>"~> 1.11.0"</code> = 1.11.x only</td></tr>
+      </table>
+      <div class="tip">
+        <div class="tip-label">Most Tested Operator</div>
+        <code>~> 1.11.0</code> allows 1.11.1, 1.11.2 but NOT 1.12.0<br>
+        <code>~> 1.11</code> allows 1.12, 1.13 but NOT 2.0
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== S4: VARIABLES ==================== -->
+<div class="section" id="s4">
+  <div class="q-header">
+    <div class="q-badge" style="color:var(--purple)">S4</div>
+    <div class="q-info">
+      <h2>Variables, Outputs & Validation</h2>
+      <div class="marks">SECTIONS 4 & 11 · CONFIGURATION</div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--purple)">
+      <span class="part-label">3 Types of Variables</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Type</th><th>Purpose</th><th>Reference</th></tr>
+        <tr><td>Input (<code>variable</code>)</td><td>Pass values IN from outside</td><td><code>var.name</code></td></tr>
+        <tr><td>Output (<code>output</code>)</td><td>Pass values OUT to parent</td><td><code>module.name.output</code></td></tr>
+        <tr><td>Local (<code>locals</code>)</td><td>Temporary values INSIDE module</td><td><code>local.name</code></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--purple)">
+      <span class="part-label">Variable Types</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Type</th><th>Example</th></tr>
+        <tr><td><code>string</code></td><td><code>"us-east-1"</code></td></tr>
+        <tr><td><code>number</code></td><td><code>3</code></td></tr>
+        <tr><td><code>bool</code></td><td><code>true</code> or <code>false</code></td></tr>
+        <tr><td><code>list</code></td><td><code>["vm1", "vm2", "vm3"]</code></td></tr>
+        <tr><td><code>map</code></td><td><code>{ key = "value" }</code></td></tr>
+        <tr><td><code>set</code></td><td>Like list but no duplicates, no order</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--purple)">
+      <span class="part-label">Variable Precedence — Highest Wins!</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Priority</th><th>Method</th></tr>
+        <tr><td>1 (Highest)</td><td>Command line <code>-var</code> flag</td></tr>
+        <tr><td>2</td><td><code>*.auto.tfvars</code> files</td></tr>
+        <tr><td>3</td><td><code>terraform.tfvars</code> file</td></tr>
+        <tr><td>4</td><td>Environment variables <code>TF_VAR_</code></td></tr>
+        <tr><td>5 (Lowest)</td><td>Default in variable block</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--purple)">
+      <span class="part-label">Validation — 4 Layers</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Type</th><th>When runs</th><th>Blocks op?</th><th>Location</th></tr>
+        <tr><td>Variable Validation</td><td>Before plan</td><td>✅ Yes</td><td>Inside <code>variable {}</code></td></tr>
+        <tr><td>Precondition</td><td>Before resource created</td><td>✅ Yes</td><td>Inside <code>lifecycle {}</code></td></tr>
+        <tr><td>Postcondition</td><td>After resource created</td><td>✅ Yes</td><td>Inside <code>lifecycle {}</code></td></tr>
+        <tr><td>Check block</td><td>After plan/apply</td><td>❌ Warning only</td><td>Standalone top-level</td></tr>
+      </table>
+      <div class="tip">
+        <div class="tip-label">Memory Trick</div>
+        Variable Validation = check the INPUT · Precondition = check BEFORE creating<br>
+        Postcondition = check AFTER creating · Check = MONITOR health — never blocks
+      </div>
+      <div class="trap">
+        <div class="trap-label">Exam Trap</div>
+        Check block is STANDALONE — NOT inside resource or lifecycle block!
+      </div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--purple)">
+      <span class="part-label">Refactoring Blocks — New Way vs Old Way</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Old CLI</th><th>New Block</th><th>Purpose</th></tr>
+        <tr><td><code>terraform state mv</code></td><td><code>moved {}</code></td><td>Rename/relocate resource</td></tr>
+        <tr><td><code>terraform state rm</code></td><td><code>removed {}</code></td><td>Stop managing, keep running</td></tr>
+        <tr><td><code>terraform import</code></td><td><code>import {}</code></td><td>Adopt manually created resource</td></tr>
+      </table>
+      <div class="tip">
+        <div class="tip-label">Decision Table</div>
+        Rename resource → <strong>moved {}</strong><br>
+        Stop managing, keep running → <strong>removed {}</strong><br>
+        Adopt manually created resource → <strong>import {}</strong>
+      </div>
+      <div class="trap">
+        <div class="trap-label">Important</div>
+        After <code>moved/removed</code> apply → <strong>DELETE the blocks!</strong> They are temporary.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== S5: STATE ==================== -->
+<div class="section" id="s5">
+  <div class="q-header">
+    <div class="q-badge" style="color:var(--teal)">S5</div>
+    <div class="q-info">
+      <h2>Terraform State Management</h2>
+      <div class="marks">SECTION 9 · STATE</div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--teal)">
+      <span class="part-label">4 Functions of terraform.tfstate</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Function</th><th>Meaning</th></tr>
+        <tr><td>Resource Tracking</td><td>Knows what exists and their attributes (IP, IDs)</td></tr>
+        <tr><td>Dependency Management</td><td>Knows creation/destroy order</td></tr>
+        <tr><td>Performance</td><td>Reads cache instead of querying cloud every time</td></tr>
+        <tr><td>Metadata</td><td>Stores provider info, resource relationships</td></tr>
+      </table>
+      <div class="trap">
+        <div class="trap-label">Key Rule</div>
+        Terraform CANNOT operate without state. Sensitive data in state is NOT a bug — it's required!
+      </div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--teal)">
+      <span class="part-label">Local vs Remote State</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th></th><th>Local State</th><th>Remote State</th></tr>
+        <tr><td>Location</td><td>Your laptop</td><td>S3, Azure Blob, HCP Terraform</td></tr>
+        <tr><td>Team use</td><td>❌ No</td><td>✅ Yes</td></tr>
+        <tr><td>Locking</td><td>❌ No</td><td>✅ Yes</td></tr>
+        <tr><td>Encrypted</td><td>❌ Plain text</td><td>✅ Yes</td></tr>
+        <tr><td>Use when</td><td>Learning/solo only</td><td>Teams and production ALWAYS</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--teal)">
+      <span class="part-label">S3 Backend — Full Breakdown</span>
+    </div>
+    <div class="part-body">
+      <pre>terraform {                          # ← Must be here, NOT in provider {}!
+  backend "s3" {
+    bucket       = "prd-terraform-state"   # S3 bucket name
+    key          = "prod/terraform.tfstate" # path/filename in bucket
+    region       = "us-east-1"             # bucket region
+    use_lockfile = true                    # enable locking
+    encrypt      = true                    # enable encryption
+    kms_key_id   = "arn:aws:kms:..."      # KMS key
+  }
+}</pre>
+      <div class="trap">
+        <div class="trap-label">3 Exam Traps</div>
+        1. Backend goes in <code>terraform {}</code> NOT <code>provider {}</code><br>
+        2. After backend change → always run <code>terraform init</code><br>
+        3. DynamoDB locking is DEPRECATED → use <code>use_lockfile = true</code>
+      </div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--teal)">
+      <span class="part-label">Locking by Backend</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Backend</th><th>Locking</th></tr>
+        <tr><td>S3</td><td>Manual — <code>use_lockfile = true</code></td></tr>
+        <tr><td>Azure Blob</td><td>✅ Automatic</td></tr>
+        <tr><td>HCP Terraform</td><td>✅ Automatic</td></tr>
+        <tr><td>Local</td><td>❌ No locking</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--teal)">
+      <span class="part-label">State Drift</span>
+    </div>
+    <div class="part-body">
+      <p>Drift = someone changed infrastructure manually outside Terraform. State and reality no longer match.</p>
+      <table>
+        <tr><th>Option</th><th>Command</th><th>When to use</th></tr>
+        <tr><td>Revert</td><td><code>terraform apply</code></td><td>Manual change was mistake</td></tr>
+        <tr><td>Accept</td><td><code>terraform apply -refresh-only</code></td><td>Manual change was valid</td></tr>
+      </table>
+      <div class="tip">
+        <div class="tip-label">Safe Habit</div>
+        Always run <code>terraform plan -refresh-only</code> FIRST to preview drift → then decide!
+      </div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--teal)">
+      <span class="part-label">Workspaces</span>
+    </div>
+    <div class="part-body">
+      <p>Same code, same directory → <span class="hl">separate state file per workspace.</span> One code, multiple environments!</p>
+      <table>
+        <tr><th>Command</th><th>What it does</th></tr>
+        <tr><td><code>terraform workspace list</code></td><td>List all workspaces (* = current)</td></tr>
+        <tr><td><code>terraform workspace new dev</code></td><td>Create new workspace</td></tr>
+        <tr><td><code>terraform workspace select dev</code></td><td>Switch to workspace</td></tr>
+        <tr><td><code>terraform workspace show</code></td><td>Show current workspace</td></tr>
+      </table>
+      <div class="trap">
+        <div class="trap-label">Exam Trap — CLI vs HCP Workspaces</div>
+        CLI Workspaces = Multiple state files, same config, LIMITED collaboration<br>
+        HCP Workspaces = Complete environment (code + state + variables + permissions + history)
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== S6: MODULES ==================== -->
+<div class="section" id="s6">
+  <div class="q-header">
+    <div class="q-badge" style="color:var(--red)">S6</div>
+    <div class="q-info">
+      <h2>Modules — Making Code Reusable</h2>
+      <div class="marks">SECTIONS 10 & 12 · MODULES</div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--red)">
+      <span class="part-label">What is a Module?</span>
+    </div>
+    <div class="part-body">
+      <p>A module is a <span class="hl">container of related resources grouped together</span> for reuse.</p>
+      <table>
+        <tr><th>Benefit</th><th>Meaning</th></tr>
+        <tr><td>Improved Organisation</td><td>Break large configs into logical units</td></tr>
+        <tr><td>Easier Collaboration</td><td>Teams share standardised building blocks</td></tr>
+        <tr><td>Consistent Patterns</td><td>Enforce best practices across deployments</td></tr>
+      </table>
+      <p style="margin-top:10px">Every module has 3 files:</p>
+      <table>
+        <tr><th>File</th><th>Purpose</th></tr>
+        <tr><td><code>main.tf</code></td><td>Resources — the actual infrastructure</td></tr>
+        <tr><td><code>variables.tf</code></td><td>Input definitions</td></tr>
+        <tr><td><code>outputs.tf</code></td><td>Output values to share with parent</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--red)">
+      <span class="part-label">Parent vs Child</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th></th><th>Parent (Root)</th><th>Child</th></tr>
+        <tr><td>Role</td><td>CALLS other modules</td><td>Being CALLED by parent</td></tr>
+        <tr><td>Has <code>module {}</code> block</td><td>✅ Yes</td><td>❌ No</td></tr>
+        <tr><td>Location</td><td>Root of project</td><td>Inside <code>modules/</code> folder</td></tr>
+      </table>
+      <div class="key-box">
+        <div class="key-label">Passing Data Between Modules</div>
+        <p><strong>Parent → Child:</strong> Module block arguments</p>
+        <p><strong>Child → Parent:</strong> <code>output</code> block → reference as <code>module.network.vpc_id</code></p>
+        <p style="margin-top:8px"><span class="hl-red">If module.name.output gives error → Child module missing output block!</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--red)">
+      <span class="part-label">Module Sources — 3 Types</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Source</th><th>Example</th></tr>
+        <tr><td>Terraform Registry</td><td><code>"terraform-aws-modules/vpc/aws"</code></td></tr>
+        <tr><td>GitHub</td><td><code>"github.com/myorg/module"</code></td></tr>
+        <tr><td>Local folder</td><td><code>"./modules/vpc"</code></td></tr>
+      </table>
+      <div class="trap">
+        <div class="trap-label">Why Pin Version?</div>
+        Without version pinning → Terraform downloads LATEST → might have breaking changes → code breaks!
+        Always use <code>version = "5.10.0"</code> for stability.
+      </div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--red)">
+      <span class="part-label">Ephemeral Values (NEW in Terraform 1.10+)</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th></th><th>Regular Variable</th><th>Sensitive Variable</th><th>Ephemeral Variable</th></tr>
+        <tr><td>Visible in logs</td><td>✅ Yes</td><td>❌ Hidden</td><td>❌ Hidden</td></tr>
+        <tr><td>Stored in state</td><td>✅ Yes</td><td>✅ Yes</td><td>❌ NO!</td></tr>
+        <tr><td>Use in resources</td><td>✅ Yes</td><td>✅ Yes</td><td>⚠️ Write-only only</td></tr>
+      </table>
+      <div class="trap">
+        <div class="trap-label">Key Rules</div>
+        Ephemeral values = exist in MEMORY ONLY — never written to state or plan files<br>
+        Cannot use directly in regular resource arguments → use Write-only arguments!<br>
+        Minimum version: <strong>Terraform 1.10+</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== S7: LIFECYCLE ==================== -->
+<div class="section" id="s7">
+  <div class="q-header">
+    <div class="q-badge" style="color:var(--orange)">S7</div>
+    <div class="q-info">
+      <h2>Lifecycle Meta-Arguments</h2>
+      <div class="marks">SECTION 10 · RESOURCE BEHAVIOR</div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-label">Memory Trick</div>
+    prevent_destroy = Don't DELETE it · ignore_changes = Don't CHANGE it<br>
+    create_before_destroy = No DOWNTIME · replace_triggered_by = If THAT changes, replace ME too
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--orange)">
+      <span class="part-label">4 Lifecycle Options</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Option</th><th>Purpose</th><th>Use when</th></tr>
+        <tr><td><code>create_before_destroy</code></td><td>Creates new resource BEFORE deleting old one</td><td>Zero downtime updates</td></tr>
+        <tr><td><code>prevent_destroy</code></td><td>Blocks deletion completely</td><td>Protect production databases</td></tr>
+        <tr><td><code>ignore_changes</code></td><td>Ignores changes to specific attributes</td><td>External systems modify resources</td></tr>
+        <tr><td><code>replace_triggered_by</code></td><td>Forces replacement when another resource changes</td><td>Dependencies that don't auto-trigger</td></tr>
+      </table>
+
+      <pre>resource "aws_instance" "web" {
+  ami           = "ami-12345"
+  instance_type = "t2.micro"
+
+  lifecycle {
+    create_before_destroy = true    # no downtime
+    prevent_destroy       = true    # no deletion
+    ignore_changes        = [tags]  # ignore tag changes
+    replace_triggered_by  = [aws_security_group.web]  # force replace
+  }
+}</pre>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--orange)">
+      <span class="part-label">Exam Scenarios</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Scenario</th><th>Answer</th></tr>
+        <tr><td>Production DB must never be accidentally deleted</td><td><code>prevent_destroy = true</code></td></tr>
+        <tr><td>Tags managed by AWS Config externally</td><td><code>ignore_changes = [tags]</code></td></tr>
+        <tr><td>Zero downtime during instance replacement</td><td><code>create_before_destroy = true</code></td></tr>
+        <tr><td>EC2 must replace when security group changes</td><td><code>replace_triggered_by = [aws_security_group.web]</code></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== S8: SECURITY ==================== -->
+<div class="section" id="s8">
+  <div class="q-header">
+    <div class="q-badge" style="color:var(--red)">S8</div>
+    <div class="q-info">
+      <h2>Security, Secrets & Debugging</h2>
+      <div class="marks">SECTIONS 11, 14 & 15 · SECURITY</div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--red)">
+      <span class="part-label">4 Places Secrets Can Leak</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Place</th><th>Risk</th></tr>
+        <tr><td>State file (<code>terraform.tfstate</code>)</td><td>Plain text JSON — always contains secrets</td></tr>
+        <tr><td>Logs/Console</td><td><code>terraform plan</code> output shows values</td></tr>
+        <tr><td>Version Control (Git)</td><td>Accidentally committed <code>.tfvars</code> files</td></tr>
+        <tr><td>Plan Files</td><td>Saved plan files in CI/CD artifacts</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--red)">
+      <span class="part-label">3 Protection Techniques</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Technique</th><th>Protects Logs</th><th>Protects Git</th><th>Protects State</th></tr>
+        <tr><td><code>sensitive = true</code></td><td>✅ Yes</td><td>❌ No</td><td>❌ No</td></tr>
+        <tr><td>Environment variables <code>TF_VAR_</code></td><td>✅ Partial</td><td>✅ Yes</td><td>❌ No</td></tr>
+        <tr><td>External sources (Vault, Secrets Manager)</td><td>✅ Partial</td><td>✅ Yes</td><td>✅ Reduces</td></tr>
+      </table>
+      <div class="tip">
+        <div class="tip-label">Best Practice for Production</div>
+        Use ALL 3 together! When exam asks "most secure" → answer is External Sources (Vault/Secrets Manager)
+      </div>
+      <div class="trap">
+        <div class="trap-label">Key Points</div>
+        <code>sensitive = true</code> = HIDE from logs only — NOT encrypt!<br>
+        Environment variables = still end up in state file!<br>
+        Vault dynamic credentials expire automatically (TTL ~120 seconds)
+      </div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--red)">
+      <span class="part-label">State File Security — Defence in Depth</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Layer</th><th>Controls</th><th>Tool</th></tr>
+        <tr><td>IAM/RBAC</td><td>WHO can access</td><td>IAM policies, RBAC</td></tr>
+        <tr><td>State Locking</td><td>WHEN it can be modified</td><td><code>use_lockfile</code>, automatic</td></tr>
+        <tr><td>Encryption</td><td>HOW it's stored</td><td>KMS, customer-managed keys</td></tr>
+      </table>
+      <div class="trap">
+        <div class="trap-label">Exam Trap</div>
+        State locking ≠ access control!<br>
+        Locking = controls WHEN (one at a time)<br>
+        IAM/RBAC = controls WHO (who can read/write)
+      </div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--red)">
+      <span class="part-label">TF_LOG — Debugging</span>
+    </div>
+    <div class="part-body">
+      <p>Log levels (most → least verbose): <span class="hl">JSON → TRACE → DEBUG → INFO → WARN → ERROR</span></p>
+      <table>
+        <tr><th>Variable</th><th>Purpose</th></tr>
+        <tr><td><code>TF_LOG</code></td><td>Set log level (TRACE = most detailed)</td></tr>
+        <tr><td><code>TF_LOG_CORE</code></td><td>Log Terraform core only → send to HashiCorp</td></tr>
+        <tr><td><code>TF_LOG_PROVIDER</code></td><td>Log provider only → send to provider team</td></tr>
+        <tr><td><code>TF_LOG_PATH</code></td><td>Save logs to file</td></tr>
+      </table>
+      <div class="trap">
+        <div class="trap-label">Exam Trap</div>
+        <code>TF_LOG_PATH</code> alone does NOTHING — must also set <code>TF_LOG</code> first!
+      </div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--red)">
+      <span class="part-label">Policy Enforcement — Sentinel vs OPA</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th></th><th>Sentinel</th><th>OPA</th></tr>
+        <tr><td>Created by</td><td>HashiCorp</td><td>CNCF (Open Source)</td></tr>
+        <tr><td>Language</td><td>Sentinel</td><td>Rego</td></tr>
+        <tr><td>Enforcement levels</td><td><strong>3 levels</strong></td><td><strong>2 levels</strong></td></tr>
+      </table>
+      <p style="margin-top:10px"><strong>Sentinel Enforcement Levels:</strong></p>
+      <table>
+        <tr><th>Level</th><th>If fails</th><th>Override?</th></tr>
+        <tr><td>Advisory</td><td>Warning only — continues</td><td>N/A</td></tr>
+        <tr><td>Soft Mandatory</td><td>Run stops</td><td>✅ Yes (with permission)</td></tr>
+        <tr><td>Hard Mandatory</td><td>Run stops</td><td>❌ Never</td></tr>
+      </table>
+      <div class="trap">
+        <div class="trap-label">Key Points</div>
+        Default Sentinel level = <strong>Hard Mandatory</strong><br>
+        Override possible = <strong>Soft Mandatory</strong> only<br>
+        Sentinel = 3 levels · OPA = 2 levels (no Soft Mandatory)
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== S9: HCP TERRAFORM ==================== -->
+<div class="section" id="s9">
+  <div class="q-header">
+    <div class="q-badge" style="color:var(--teal)">S9</div>
+    <div class="q-info">
+      <h2>HCP Terraform</h2>
+      <div class="marks">SECTION 16 · HCP TERRAFORM</div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--teal)">
+      <span class="part-label">Token Types — 4 Types</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Token</th><th>Used for</th><th>Key detail</th></tr>
+        <tr><td>Organization Token</td><td>Teams, membership, workspaces</td><td>❌ CANNOT run plan/apply!</td></tr>
+        <tr><td>Team Token</td><td>CI/CD pipelines — plan/apply</td><td>Team permission access</td></tr>
+        <tr><td>User Token</td><td>Your personal access</td><td>ONLY token for multiple organizations</td></tr>
+        <tr><td>Audit Token</td><td>Audit trail API</td><td>Read-only access only</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--teal)">
+      <span class="part-label">Workflow Types — 3 Types</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Workflow</th><th>How it works</th><th>Use when</th></tr>
+        <tr><td>Version Control</td><td>Git push → auto triggers run</td><td>Need traceability, team workflow</td></tr>
+        <tr><td>CLI-Driven</td><td>Run from terminal</td><td>CLI comfortable teams</td></tr>
+        <tr><td>API-Driven</td><td>Call HCP API directly</td><td>Custom integrations/pipelines</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--teal)">
+      <span class="part-label">Execution Modes — 3 Types</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Mode</th><th>Plan/Apply runs where</th><th>State stored where</th></tr>
+        <tr><td>Remote</td><td>HCP Terraform cloud</td><td>HCP Terraform</td></tr>
+        <tr><td>Local</td><td>Your laptop</td><td>HCP Terraform</td></tr>
+        <tr><td>Agent</td><td>Self-hosted agent</td><td>HCP Terraform</td></tr>
+      </table>
+      <div class="trap">
+        <div class="trap-label">Exam Trap</div>
+        Local execution mode = workspace variables are NOT evaluated!<br>
+        Agent mode = for private/on-premises infrastructure HCP can't reach directly
+      </div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--teal)">
+      <span class="part-label">Projects & Organization Structure</span>
+    </div>
+    <div class="part-body">
+      <pre>ORGANIZATION (top level)
+      ↓
+   PROJECT (group workspaces)
+      ↓
+  WORKSPACE (individual unit)</pre>
+      <table style="margin-top:12px">
+        <tr><th>Rule</th><th></th></tr>
+        <tr><td>Workspace belongs to</td><td>ONE project only — cannot be in 2!</td></tr>
+        <tr><td>Default project</td><td>Cannot DELETE — can only rename</td></tr>
+        <tr><td>Delete project</td><td>Must be EMPTY first</td></tr>
+        <tr><td>Move workspace</td><td>Can move between projects</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--teal)">
+      <span class="part-label">Variable Sets</span>
+    </div>
+    <div class="part-body">
+      <p>Define variables ONCE → apply to MANY workspaces automatically. When value changes → all workspaces update!</p>
+      <table>
+        <tr><th>Scope</th><th>Applies to</th></tr>
+        <tr><td>Global</td><td>All workspaces in organization</td></tr>
+        <tr><td>Project-Scoped</td><td>All workspaces in project</td></tr>
+        <tr><td>Workspace-Scoped</td><td>Specific workspaces only</td></tr>
+      </table>
+      <div class="trap">
+        <div class="trap-label">Variable Precedence</div>
+        CLI flags → Workspace-specific variables → Variable Sets<br>
+        Workspace-specific variable ALWAYS wins over Variable Set!<br>
+        Conflict same scope → <strong>Alphabetical order of set names</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--teal)">
+      <span class="part-label">HCP Terraform Run Lifecycle — Must Know Order!</span>
+    </div>
+    <div class="part-body">
+      <pre>Plan → Cost Estimation → Policy Check → Apply</pre>
+      <div class="tip">
+        <div class="tip-label">Exam Tip</div>
+        Many candidates assume policy check comes before cost estimation. It does NOT!<br>
+        Correct order: <strong>Plan → Cost Estimation → Policy Check → Apply</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== S10: EXAM TRAPS ==================== -->
+<div class="section" id="s10">
+  <div class="q-header">
+    <div class="q-badge" style="color:var(--red)">S10</div>
+    <div class="q-info">
+      <h2>Exam Traps & Quick Reference</h2>
+      <div class="marks">ALL SECTIONS · MUST KNOW BEFORE EXAM</div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--red)">
+      <span class="part-label">Top Exam Traps — Most Commonly Wrong!</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Trap</th><th>Correct Answer</th></tr>
+        <tr><td>Backend goes in <code>provider {}</code></td><td>❌ Wrong — goes in <code>terraform {}</code></td></tr>
+        <tr><td>DynamoDB for S3 locking</td><td>❌ Deprecated — use <code>use_lockfile = true</code></td></tr>
+        <tr><td><code>sensitive = true</code> encrypts state</td><td>❌ Wrong — only hides from output</td></tr>
+        <tr><td>TF_VAR_ protects state file</td><td>❌ Wrong — still goes to state file</td></tr>
+        <tr><td>Azure needs <code>use_lockfile = true</code></td><td>❌ Wrong — Azure locking is automatic</td></tr>
+        <tr><td>S3 locking is automatic</td><td>❌ Wrong — S3 needs <code>use_lockfile = true</code></td></tr>
+        <tr><td>Organization Token can plan/apply</td><td>❌ Wrong — use Team Token</td></tr>
+        <tr><td>Workspace can be in 2 projects</td><td>❌ Wrong — one project only</td></tr>
+        <tr><td>Default project can be deleted</td><td>❌ Wrong — can only rename</td></tr>
+        <tr><td>Local execution evaluates workspace vars</td><td>❌ Wrong — not evaluated</td></tr>
+        <tr><td>Sentinel has 2 enforcement levels</td><td>❌ Wrong — Sentinel=3, OPA=2</td></tr>
+        <tr><td>Hard Mandatory can be overridden</td><td>❌ Wrong — only Soft Mandatory can</td></tr>
+        <tr><td>Check block stops operation if fails</td><td>❌ Wrong — warning only, continues</td></tr>
+        <tr><td>Ephemeral values stored encrypted in state</td><td>❌ Wrong — never stored at all</td></tr>
+        <tr><td><code>terraform destroy</code> is step 5 of workflow</td><td>❌ Wrong — NOT part of core workflow</td></tr>
+        <tr><td>CLI workspaces = HCP workspaces</td><td>❌ Wrong — completely different!</td></tr>
+        <tr><td>Variable Set wins over workspace variable</td><td>❌ Wrong — workspace variable always wins</td></tr>
+        <tr><td>Policy Check runs before Cost Estimation</td><td>❌ Wrong — Plan→Cost→Policy→Apply</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--red)">
+      <span class="part-label">Quick Decision Table</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Scenario</th><th>Answer</th></tr>
+        <tr><td>Rename resource without downtime</td><td><code>moved {}</code> block</td></tr>
+        <tr><td>Stop managing, keep resource running</td><td><code>removed {}</code> block</td></tr>
+        <tr><td>Adopt manually created resource</td><td><code>import {}</code> block</td></tr>
+        <tr><td>Zero downtime replacement</td><td><code>create_before_destroy = true</code></td></tr>
+        <tr><td>Prevent accidental deletion</td><td><code>prevent_destroy = true</code></td></tr>
+        <tr><td>External system modifies attributes</td><td><code>ignore_changes = [attr]</code></td></tr>
+        <tr><td>Most detailed log level</td><td><code>TRACE</code></td></tr>
+        <tr><td>Save logs to file</td><td><code>TF_LOG_PATH</code></td></tr>
+        <tr><td>Provider bug logs</td><td><code>TF_LOG_PROVIDER=TRACE</code></td></tr>
+        <tr><td>Credentials expire automatically</td><td>Vault dynamic credentials</td></tr>
+        <tr><td>Best practice for secrets</td><td>External sources (Vault/Secrets Manager)</td></tr>
+        <tr><td>Multiple organizations access</td><td>User Token only</td></tr>
+        <tr><td>CI/CD pipeline plan/apply</td><td>Team Token</td></tr>
+        <tr><td>Git push auto-triggers run</td><td>Version Control Workflow</td></tr>
+        <tr><td>Private on-premises infra</td><td>Agent execution mode</td></tr>
+        <tr><td>Validate user input before plan</td><td>Variable Validation</td></tr>
+        <tr><td>Verify after resource created</td><td>Postcondition</td></tr>
+        <tr><td>Monitor health without blocking</td><td>Check block</td></tr>
+        <tr><td>Safer when removing resources</td><td><code>for_each</code> (stable keys)</td></tr>
+        <tr><td>Secret completely out of state</td><td>Ephemeral values (Terraform 1.10+)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--red)">
+      <span class="part-label">Exam Day Checklist</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Item</th><th>Status</th></tr>
+        <tr><td>Quiet private room with stable internet</td><td>✅ Prepare</td></tr>
+        <tr><td>Government ID ready (matches registration)</td><td>✅ Prepare</td></tr>
+        <tr><td>Webcam and microphone working</td><td>✅ Test beforehand</td></tr>
+        <tr><td>60 minutes = 1 question per minute</td><td>✅ Don't spend too long on one question</td></tr>
+        <tr><td>70% pass = ~42/60 correct</td><td>✅ Don't panic if some feel hard</td></tr>
+        <tr><td>Results shown immediately after exam</td><td>✅ Pass/Fail right away</td></tr>
+        <tr><td>Section 8 labs done (Sunday)</td><td>⏳ Hands-on practice!</td></tr>
+      </table>
+      <div class="tip">
+        <div class="tip-label">Final Tip from Bryan Krausen</div>
+        70% Hands-On Practice · 30% Theory. You CANNOT learn Terraform by reading alone!
+        Sunday labs = most important preparation before the exam. ပျက်မကွက် လုပ်ပါ! 💪
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== S11: REFERENCE METHODS ==================== -->
+<div class="section" id="s11">
+  <div class="q-header">
+    <div class="q-badge" style="color:var(--blue)">S11</div>
+    <div class="q-info">
+      <h2>Reference Methods — Complete Guide</h2>
+      <div class="marks">ALL SECTIONS · MUST KNOW FOR CODE QUESTIONS</div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-label">Key Rule</div>
+    <strong>DOT count rule:</strong> dot 1 ခု = var/local/each · dot 2 ခု = resource/module · dot 3 ခု = data source
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--blue)">
+      <span class="part-label">1. Resource Reference</span>
+    </div>
+    <div class="part-body">
+      <p><span class="hl">Syntax:</span> <code>resource_type.resource_name.attribute</code></p>
+      <pre>aws_vpc.main.id
+aws_vpc.main.cidr_block
+aws_subnet.public.id
+aws_security_group.example.id</pre>
+      <div class="key-box">
+        <div class="key-label">Important</div>
+        <p>Resource reference မှာ <span class="hl-red">"resource" keyword မပါဘူး!</span> Define လုပ်တဲ့အခါသာ ပါတယ်!</p>
+        <pre>resource "aws_vpc" "main" { }   # ← define — keyword ပါ
+aws_vpc.main.id                 # ← reference — keyword မပါ!</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--blue)">
+      <span class="part-label">2. Data Source Reference</span>
+    </div>
+    <div class="part-body">
+      <p><span class="hl">Syntax:</span> <code>data.type.name.attribute</code></p>
+      <pre>data.aws_region.current.region
+data.aws_caller_identity.current.account_id
+data.aws_availability_zones.available.names[0]
+data.aws_vpc.existing.id</pre>
+      <div class="trap">
+        <div class="trap-label">Exam Trap</div>
+        Data reference မှာ <strong>"data." prefix အမြဲပါရတယ်!</strong><br>
+        Resource နဲ့ Data တူညီတဲ့ type name သုံးနိုင်တယ် — "data." မပါရင် resource လို့ သတ်မှတ်မယ်!
+        <pre>aws_vpc.main.id          # ← resource reference
+data.aws_vpc.main.id     # ← data source reference</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--blue)">
+      <span class="part-label">3. Variable Reference</span>
+    </div>
+    <div class="part-body">
+      <p><span class="hl">Syntax:</span> <code>var.variable_name</code></p>
+      <pre>var.vpc_cidr
+var.environment
+var.region</pre>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--blue)">
+      <span class="part-label">4. Local Reference</span>
+    </div>
+    <div class="part-body">
+      <p><span class="hl">Syntax:</span> <code>local.local_name</code></p>
+      <pre>local.env
+local.common_tags
+local.prefix</pre>
+      <div class="trap">
+        <div class="trap-label">Exam Trap</div>
+        Locals reference = <strong>local.</strong> (singular) — NOT locals.!
+      </div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--blue)">
+      <span class="part-label">5. Module Output Reference</span>
+    </div>
+    <div class="part-body">
+      <p><span class="hl">Syntax:</span> <code>module.module_name.output_name</code></p>
+      <pre>module.network.vpc_id
+module.database.endpoint
+module.storage.bucket_name</pre>
+      <div class="trap">
+        <div class="trap-label">Common Error</div>
+        <code>module.network.vpc_id</code> gives error → Child module missing <strong>output block!</strong>
+        <pre># Child module outputs.tf မှာ ဒါ မပါရင် error!
+output "vpc_id" {
+  value = aws_vpc.main.id
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--blue)">
+      <span class="part-label">6. Interpolation — String Combining</span>
+    </div>
+    <div class="part-body">
+      <p><span class="hl">Syntax:</span> <code>"${reference}"</code> or <code>"${ref1}-${ref2}"</code></p>
+      <p><span class="hl">${} ဆိုလိုတာ</span> = "ဒီနေရာ vary နိုင်တယ်" — variable/reference ထည့်မယ်!</p>
+      <pre># Single value
+name = "${var.environment}-vpc"
+# development → "development-vpc"
+# testing     → "testing-vpc"
+
+# Combine 2 values
+name = "${var.account_id}-${var.region}"
+# → "429541887777-us-east-1"
+
+# Mix with data source
+CreatedBy = "${data.aws_caller_identity.current.account_id}-${data.aws_region.current.region}"
+# → "429541887777-us-east-1"</pre>
+      <div class="tip">
+        <div class="tip-label">$ မပါ vs ပါ</div>
+        <pre>Name = "environment-vpc"       # plain text — မပြောင်းနိုင်ဘူး ❌
+Name = "${var.environment}-vpc" # dynamic — ပြောင်းနိုင်တယ် ✅</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--blue)">
+      <span class="part-label">7. List/Index Reference</span>
+    </div>
+    <div class="part-body">
+      <p><span class="hl">Syntax:</span> <code>reference[index]</code></p>
+      <pre>data.aws_availability_zones.available.names[0]  # ← ပထမဆုံး AZ
+data.aws_availability_zones.available.names[1]  # ← ဒုတိယ AZ
+var.subnet_list[0]                               # ← ပထမဆုံး subnet</pre>
+      <div class="key-box">
+        <div class="key-label">.names vs .names[0]</div>
+        <table>
+          <tr><th>Syntax</th><th>Result</th></tr>
+          <tr><td><code>.names</code></td><td>List အားလုံး → ["us-east-1a", "us-east-1b"...]</td></tr>
+          <tr><td><code>.names[0]</code></td><td>ပထမဆုံး item သာ → "us-east-1a"</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--blue)">
+      <span class="part-label">8. count & for_each References</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Reference</th><th>Used in</th><th>Example</th></tr>
+        <tr><td><code>count.index</code></td><td>count resource</td><td><code>"server-${count.index}"</code> → server-0, server-1</td></tr>
+        <tr><td><code>each.key</code></td><td>for_each resource</td><td>Map/Set ရဲ့ key value</td></tr>
+        <tr><td><code>each.value</code></td><td>for_each resource</td><td>Map ရဲ့ value</td></tr>
+      </table>
+      <pre># count example
+resource "aws_instance" "web" {
+  count = 3
+  tags = { Name = "server-${count.index}" }
+  # → server-0, server-1, server-2
+}
+# Reference: aws_instance.web[0]
+
+# for_each example
+resource "aws_instance" "web" {
+  for_each = toset(["web1", "web2"])
+  tags = { Name = each.key }
+  # → web1, web2
+}
+# Reference: aws_instance.web["web1"]</pre>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--blue)">
+      <span class="part-label">9. Self Reference (Postcondition)</span>
+    </div>
+    <div class="part-body">
+      <p><span class="hl">Syntax:</span> <code>self.attribute</code> — lifecycle block ထဲမှာသာ သုံးနိုင်တယ်!</p>
+      <pre>resource "aws_instance" "web" {
+  lifecycle {
+    postcondition {
+      condition     = self.public_ip != ""  # ← self = ဒီ resource ကိုယ်တိုင်
+      error_message = "Must have public IP!"
+    }
+  }
+}</pre>
+    </div>
+  </div>
+
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--blue)">
+      <span class="part-label">Complete Reference Quick Table</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Type</th><th>Syntax</th><th>Dots</th><th>Example</th></tr>
+        <tr><td>Variable</td><td><code>var.name</code></td><td>1</td><td><code>var.vpc_cidr</code></td></tr>
+        <tr><td>Local</td><td><code>local.name</code></td><td>1</td><td><code>local.env</code></td></tr>
+        <tr><td>Each Key</td><td><code>each.key</code></td><td>1</td><td><code>each.key</code></td></tr>
+        <tr><td>Count</td><td><code>count.index</code></td><td>1</td><td><code>count.index</code></td></tr>
+        <tr><td>Resource</td><td><code>type.name.attr</code></td><td>2</td><td><code>aws_vpc.main.id</code></td></tr>
+        <tr><td>Module</td><td><code>module.name.output</code></td><td>2</td><td><code>module.network.vpc_id</code></td></tr>
+        <tr><td>Data Source</td><td><code>data.type.name.attr</code></td><td>3</td><td><code>data.aws_region.current.region</code></td></tr>
+      </table>
+      <div class="tip">
+        <div class="tip-label">Implicit Dependency Rule</div>
+        <strong>Resource reference (dot 2) ပါရင် = Implicit Dependency!</strong><br>
+        <strong>Data reference (dot 3, data. prefix) = Read only — No dependency!</strong>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</main>
+
+<!-- ==================== S12: PRACTICE EXAM TRAPS ==================== -->
+<div class="section" id="s12">
+  <div class="q-header">
+    <div class="q-badge" style="color:var(--red)">S12</div>
+    <div class="q-info">
+      <h2>Practice Exam Traps & Missed Topics</h2>
+      <div class="marks">FROM PRACTICE EXAMS · MUST REVIEW BEFORE SATURDAY</div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-label">Study Priority</div>
+    These are topics you got wrong in practice exams. Review all of these before Saturday exam!
+  </div>
+
+  <!-- TRAP 1: terraform console -->
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--blue)">
+      <span class="part-label">terraform console — Interactive Testing</span>
+    </div>
+    <div class="part-body">
+      <p><span class="hl">Keyword:</span> "interactively test expressions/functions" → <code>terraform console</code></p>
+      <pre>$ terraform console
+> var.environment
+"production"
+> length(["a", "b", "c"])
+3
+> join("-", ["prod", "us-east", "web"])
+"prod-us-east-web"</pre>
+      <table>
+        <tr><th>Command</th><th>Purpose</th></tr>
+        <tr><td><code>terraform console</code></td><td>Interactive shell — test expressions & functions</td></tr>
+        <tr><td><code>terraform show</code></td><td>Show ALL state — human readable</td></tr>
+        <tr><td><code>terraform state show &lt;res&gt;</code></td><td>ONE resource full details</td></tr>
+        <tr><td><code>terraform state list</code></td><td>Addresses only — no details</td></tr>
+        <tr><td><code>terraform show aws_instance.x</code></td><td>❌ Wrong syntax!</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- TRAP 2: Backend limitations -->
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--red)">
+      <span class="part-label">Backend Block Limitations — EXAM TRAP!</span>
+    </div>
+    <div class="part-body">
+      <p>Backend block = <span class="hl-red">hardcoded values ONLY!</span></p>
+      <div class="grid2">
+        <div class="part">
+          <div class="part-header"><span class="part-label">✅ Allowed</span></div>
+          <div class="part-body">
+            <pre>backend "s3" {
+  bucket = "my-bucket"
+  key    = "prod/tfstate"
+  region = "us-east-1"
+}</pre>
+          </div>
+        </div>
+        <div class="part">
+          <div class="part-header"><span class="part-label">❌ NOT Allowed</span></div>
+          <div class="part-body">
+            <pre>backend "s3" {
+  bucket = var.bucket    # ❌
+  region = local.region  # ❌
+  key    = data.x.id    # ❌
+}</pre>
+          </div>
+        </div>
+      </div>
+      <div class="trap">
+        <div class="trap-label">Why?</div>
+        Backend evaluated at <code>terraform init</code> — variables not available until plan/apply!
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAP 3: moved vs replace -->
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--orange)">
+      <span class="part-label">moved {} vs -replace — VERY DIFFERENT!</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th></th><th>moved {} block</th><th>-replace flag</th></tr>
+        <tr><td>Purpose</td><td>RENAME resource</td><td>DESTROY + recreate</td></tr>
+        <tr><td>Resource destroyed?</td><td>❌ Never</td><td>✅ Yes!</td></tr>
+        <tr><td>Downtime?</td><td>❌ No</td><td>✅ Yes</td></tr>
+        <tr><td>Keyword</td><td>"without replacing", "rename"</td><td>"force recreate"</td></tr>
+      </table>
+      <pre># RENAME — no destroy
+moved {
+  from = aws_s3_bucket.logs
+  to   = aws_s3_bucket.app_logs
+}
+
+# FORCE RECREATE — destroys resource!
+terraform apply -replace="aws_s3_bucket.logs"</pre>
+    </div>
+  </div>
+
+  <!-- TRAP 4: Module source formats -->
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--green)">
+      <span class="part-label">Module Source Formats</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Source Type</th><th>Correct Format</th><th>Wrong Format</th></tr>
+        <tr><td>Public Registry</td><td><code>"namespace/module/provider"</code></td><td><code>"registry.terraform.io/..."</code> ❌</td></tr>
+        <tr><td>GitHub</td><td><code>"github.com/user/repo"</code></td><td>Full URL without git:: ❌</td></tr>
+        <tr><td>GitHub + version</td><td><code>"git::https://github.com/...?ref=v1.0"</code></td><td>Version in source path ❌</td></tr>
+        <tr><td>Local</td><td><code>"./modules/vpc"</code></td><td></td></tr>
+      </table>
+      <div class="trap">
+        <div class="trap-label">Exam Traps</div>
+        <code>registry = "..."</code> ❌ → always use <code>source = "..."</code><br>
+        <code>module_source = "..."</code> ❌ → always use <code>source = "..."</code><br>
+        Version in source URL ❌ → version goes in separate <code>version = "x.x.x"</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAP 5: tfe_outputs -->
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--teal)">
+      <span class="part-label">tfe_outputs — Cross-Workspace Data</span>
+    </div>
+    <div class="part-body">
+      <p><span class="hl">Keyword:</span> "automatically retrieve data from another HCP Terraform workspace"</p>
+      <pre>data "tfe_outputs" "webserver" {
+  organization = "my-org"
+  workspace    = "prod-webserver"  # ← another workspace
+}
+
+resource "dns_record" "web" {
+  ip = data.tfe_outputs.webserver.values.public_ip  # ← auto update!
+}</pre>
+      <div class="trap">
+        <div class="trap-label">Key Difference</div>
+        Variable = manual update required<br>
+        tfe_outputs = <strong>automatic</strong> — always latest value!
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAP 6: State file functions -->
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--teal)">
+      <span class="part-label">State File Functions — 4 Keywords</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Function</th><th>Exam Keyword</th></tr>
+        <tr><td>Resource Tracking</td><td>"map real-world resources"</td></tr>
+        <tr><td>Performance</td><td>"caching resource attributes"</td></tr>
+        <tr><td>Metadata</td><td>"resource relationships", "dependencies tracking"</td></tr>
+        <tr><td>Dependency Management</td><td>"creation/destroy order"</td></tr>
+      </table>
+      <div class="trap">
+        <div class="trap-label">NOT State File Functions</div>
+        "validate credentials" ❌ · "encrypt config files" ❌ · "fix syntax errors" ❌
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAP 7: terraform plan not required -->
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--orange)">
+      <span class="part-label">terraform plan — Recommended NOT Required!</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Statement</th><th>True/False</th></tr>
+        <tr><td>"plan is <strong>recommended</strong> before apply"</td><td>✅ True</td></tr>
+        <tr><td>"plan is <strong>required</strong> before apply"</td><td>❌ False!</td></tr>
+        <tr><td>"plan is <strong>mandatory</strong> before apply"</td><td>❌ False!</td></tr>
+      </table>
+      <p style="margin-top:10px">You can run <code>terraform apply</code> directly without <code>terraform plan</code>!</p>
+    </div>
+  </div>
+
+  <!-- TRAP 8: IaC vs Config Management -->
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--blue)">
+      <span class="part-label">IaC vs Configuration Management</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th></th><th>IaC (Terraform)</th><th>Config Management (Chef/Ansible)</th></tr>
+        <tr><td>Focus</td><td>Provision infrastructure</td><td>Install/configure software on existing servers</td></tr>
+        <tr><td>Model</td><td><strong>Declarative</strong></td><td><strong>Imperative</strong></td></tr>
+        <tr><td>When</td><td>Server doesn't exist yet</td><td>Server already exists</td></tr>
+        <tr><td>Example</td><td>Create VPC, EC2, S3</td><td>Install Apache, update config files</td></tr>
+      </table>
+      <div class="trap">
+        <div class="trap-label">Common Wrong Answer</div>
+        "IaC = imperative, Config Management = declarative" ❌ — It's the OPPOSITE!
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAP 9: Built-in Functions -->
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--purple)">
+      <span class="part-label">Built-in Functions — Quick Reference</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Function</th><th>Purpose</th><th>Keyword</th></tr>
+        <tr><td><code>join("-", list)</code></td><td>Combine strings with separator</td><td>"hyphens", "separator"</td></tr>
+        <tr><td><code>concat(list1, list2)</code></td><td>Combine lists</td><td>"combine lists"</td></tr>
+        <tr><td><code>merge(map1, map2)</code></td><td>Combine maps</td><td>"combine maps", "merge tags"</td></tr>
+        <tr><td><code>length(list)</code></td><td>Count items</td><td>"how many", "count"</td></tr>
+        <tr><td><code>contains(list, val)</code></td><td>Check if exists</td><td>"check if exists"</td></tr>
+        <tr><td><code>keys(map)</code></td><td>Get map keys</td><td>map keys</td></tr>
+        <tr><td><code>values(map)</code></td><td>Get map values</td><td>map values</td></tr>
+        <tr><td><code>toset(list)</code></td><td>Convert to set</td><td>for_each with list</td></tr>
+        <tr><td><code>format("%s-%s", a, b)</code></td><td>Format string</td><td>"format string"</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- TRAP 10: Variable types -->
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--purple)">
+      <span class="part-label">Variable Types — When to Use Each</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Type</th><th>Structure</th><th>Use when</th></tr>
+        <tr><td><code>string</code></td><td><code>"hello"</code></td><td>Single text value</td></tr>
+        <tr><td><code>number</code></td><td><code>3</code></td><td>Single number</td></tr>
+        <tr><td><code>bool</code></td><td><code>true/false</code></td><td>On/Off toggle</td></tr>
+        <tr><td><code>list(string)</code></td><td><code>["a","b","c"]</code></td><td>Ordered items, index access</td></tr>
+        <tr><td><code>set(string)</code></td><td><code>["a","b","c"]</code></td><td>Unique items, no duplicates</td></tr>
+        <tr><td><code>map(string)</code></td><td><code>{key="value"}</code></td><td><strong>Key-Value lookup</strong> — "look up by name"</td></tr>
+        <tr><td><code>object</code></td><td><code>{name=string, count=number}</code></td><td>Fixed structure, mixed types</td></tr>
+      </table>
+      <div class="tip">
+        <div class="tip-label">Key Pattern</div>
+        "look up value by key/name" → <strong>map(string)</strong><br>
+        "list of items" → <strong>list(string)</strong><br>
+        "unique items" → <strong>set(string)</strong><br>
+        "fixed structure with different types" → <strong>object</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAP 11: cloud vs backend -->
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--teal)">
+      <span class="part-label">cloud {} vs backend {} — HCP Terraform Connection</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th></th><th>backend {}</th><th>cloud {}</th></tr>
+        <tr><td>Used for</td><td>S3, Azure Blob, GCS etc</td><td>HCP Terraform ONLY</td></tr>
+        <tr><td>State stored</td><td>Your cloud storage</td><td>HCP Terraform</td></tr>
+      </table>
+      <pre># HCP Terraform connection
+terraform {
+  cloud {
+    organization = "my-org"
+    workspaces {
+      name = "my-workspace"
+    }
+  }
+}
+
+# Traditional S3 backend
+terraform {
+  backend "s3" {
+    bucket = "my-state"
+    key    = "prod/tfstate"
+    region = "us-east-1"
+  }
+}</pre>
+      <div class="trap">
+        <div class="trap-label">Exam Trap</div>
+        <code>backend "hcp"</code> ❌ — Does NOT exist!<br>
+        For HCP Terraform → always use <code>cloud {}</code> block!
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAP 12: Quotes vs No Quotes -->
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--red)">
+      <span class="part-label">Quotes vs No Quotes — SYNTAX TRAP!</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Situation</th><th>Correct</th><th>Wrong</th></tr>
+        <tr><td>Reference only</td><td><code>ami = data.aws_ami.al2.id</code> ✅</td><td><code>ami = "data.aws_ami.al2.id"</code> ❌</td></tr>
+        <tr><td>String only</td><td><code>name = "my-server"</code> ✅</td><td><code>name = my-server</code> ❌</td></tr>
+        <tr><td>Mixed string + ref</td><td><code>name = "${var.env}-server"</code> ✅</td><td><code>name = var.env-server</code> ❌</td></tr>
+      </table>
+      <div class="tip">
+        <div class="tip-label">Simple Rule</div>
+        Reference alone → <strong>NO quotes</strong><br>
+        Plain text → <strong>quotes</strong><br>
+        Mixed → <strong>quotes + ${}</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAP 13: required_providers structure -->
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--green)">
+      <span class="part-label">required_providers — Correct Structure</span>
+    </div>
+    <div class="part-body">
+      <pre># ✅ CORRECT
+terraform {
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "4.51.0"
+    }
+  }
+}
+
+# ❌ WRONG — missing terraform {} wrapper
+required_providers {
+  azurerm = { source = "...", version = "..." }
+}
+
+# ❌ WRONG — source/version in provider block
+provider "azurerm" {
+  source  = "hashicorp/azurerm"  # ← NOT here!
+  version = "4.51.0"             # ← NOT here!
+}</pre>
+      <div class="trap">
+        <div class="trap-label">Rule</div>
+        source + version → inside <code>required_providers {}</code> inside <code>terraform {}</code><br>
+        provider block → region, credentials only!
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAP 14: State file deleted -->
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--red)">
+      <span class="part-label">State File Deleted — What Happens?</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Statement</th><th>True/False</th></tr>
+        <tr><td>terraform destroy cannot identify resources</td><td>✅ True — can't destroy what it doesn't know!</td></tr>
+        <tr><td>terraform plan shows all resources as NEW (to create)</td><td>✅ True — thinks nothing exists!</td></tr>
+        <tr><td>Data sources can still read from AWS/Azure</td><td>✅ True — query cloud directly</td></tr>
+        <tr><td>State locking prevents plan from running</td><td>❌ False — locking ≠ missing state!</td></tr>
+        <tr><td>Previous outputs still available</td><td>❌ False — outputs stored in state!</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- TRAP 15: Single config multiple providers -->
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--blue)">
+      <span class="part-label">Single Config — Multiple Providers</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Statement</th><th>True/False</th></tr>
+        <tr><td>Single file can declare multiple providers</td><td>✅ True!</td></tr>
+        <tr><td>Backend limits which cloud you can provision</td><td>❌ False! Backend = state storage only</td></tr>
+        <tr><td>State in Azure, resources in AWS — possible?</td><td>✅ True! Flexible!</td></tr>
+        <tr><td>Same code + different vars = different environments</td><td>✅ True!</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- TRAP 16: Module benefits -->
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--green)">
+      <span class="part-label">Module Benefits — What's NOT a Benefit!</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Statement</th><th>Module Benefit?</th></tr>
+        <tr><td>Promote reuse and standardization</td><td>✅ Yes</td></tr>
+        <tr><td>Support version pinning</td><td>✅ Yes</td></tr>
+        <tr><td>Can be sourced locally or remotely</td><td>✅ Yes</td></tr>
+        <tr><td>Zero-downtime updates</td><td>❌ No — that's lifecycle!</td></tr>
+        <tr><td>Eliminate need for providers in root</td><td>❌ No — still needed!</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- TRAP 17: HCP Features keyword map -->
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--teal)">
+      <span class="part-label">HCP Terraform Features — Keyword Map</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Keyword in Question</th><th>Answer</th></tr>
+        <tr><td>"enforce policies", "cost controls", "standardization"</td><td><strong>Sentinel / OPA</strong></td></tr>
+        <tr><td>"store approved modules", "org only modules"</td><td><strong>Private Registry</strong></td></tr>
+        <tr><td>"execute in private/on-premises network"</td><td><strong>Agents</strong></td></tr>
+        <tr><td>"auto trigger on git push"</td><td><strong>VCS Workflow</strong></td></tr>
+        <tr><td>"share variables across workspaces"</td><td><strong>Variable Sets</strong></td></tr>
+        <tr><td>"automatically retrieve from another workspace"</td><td><strong>tfe_outputs</strong></td></tr>
+        <tr><td>"workspace can only map to X VCS repos"</td><td><strong>1 only!</strong></td></tr>
+        <tr><td>"multiple organizations access"</td><td><strong>❌ Not possible with variable sets!</strong></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Final exam tips -->
+  <div class="part">
+    <div class="part-header" style="border-left:4px solid var(--red)">
+      <span class="part-label">Saturday Exam Strategy</span>
+    </div>
+    <div class="part-body">
+      <table>
+        <tr><th>Strategy</th><th>Detail</th></tr>
+        <tr><td>Watch for negative words</td><td>NO, NOT, NEVER, CANNOT, UNLESS — change the whole meaning!</td></tr>
+        <tr><td>Watch for "required" vs "recommended"</td><td>terraform plan = recommended, NOT required!</td></tr>
+        <tr><td>Read ALL options before choosing</td><td>Don't stop at first good-looking answer!</td></tr>
+        <tr><td>Identify keywords first</td><td>"query" → data, "rename" → moved, "policy" → Sentinel</td></tr>
+        <tr><td>For select-3 questions</td><td>Eliminate obviously wrong ones first!</td></tr>
+        <tr><td>Time management</td><td>57-60 questions / 60 minutes = ~1 min per question</td></tr>
+        <tr><td>Don't overthink</td><td>Your first instinct is often right!</td></tr>
+      </table>
+      <div class="tip">
+        <div class="tip-label">You've Got This Leon! 💪</div>
+        52% → 68% → 80% — You improved 28% in just days!<br>
+        Saturday July 25, 1:00 PM Dublin time · Reservation: 10A-007
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('visible');
+    btn.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+</script>
+</body>
+</html>
